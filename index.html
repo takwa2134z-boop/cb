@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أثر | مؤسسة الجيد ALJAIED CEC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="glow-shape shape-1"></div>
+    <div class="glow-shape shape-2"></div>
+    <div class="glow-shape shape-3"></div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-right">
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo-container">
+                <h1 style="cursor:pointer;" onclick="switchPage('home')">أثر ✨</h1>
+            </div>
+        </div>
+
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#" onclick="switchPage('home')">الرئيسية</a></li>
+                <li><a href="#" onclick="switchPage('youth')">تمكين الشباب</a></li>
+                <li><a href="#" onclick="switchPage('volunteer')">التطوع والمساعدة</a></li>
+                <li><a href="#" onclick="switchPage('religious')">المسار الديني</a></li>
+                <li><a href="#" onclick="switchPage('contact')">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="hero page-section">
+        <div class="badge-box">
+            مؤسسة الجيد | ALJAIED CEC • مسار+ (مصراتة) 2026
+        </div>
+        
+        <h2>اصنع أثرًا يتجاوز اللحظة</h2>
+        <p>منصة متكاملة تجمع بين تمكين الشباب، العطاء المجتمعي، والمسار الديني بتجربة تفاعلية متوهجة.</p>
+        
+        <div class="hero-buttons">
+            <button class="main-btn btn-youth" onclick="switchPage('youth')">تمكين الشباب 🚀</button>
+            <button class="main-btn btn-volunteer" onclick="switchPage('volunteer')">التبرعات والمساعدة 💚</button>
+            <button class="main-btn btn-religious" onclick="switchPage('religious')">المسار الديني 🕌</button>
+        </div>
+    </section>
+
+    <!-- قسم تمكين الشباب -->
+    <section id="youth" class="section-container page-section" style="display: none;">
+        <h2 class="section-title">تمكين الشباب</h2>
+        <p class="section-desc">خطوتك الأولى نحو فرصة، مهارة، أو مشروع يصنع مستقبلك.</p>
+
+        <div class="sub-nav-tabs">
+            <button class="tab-btn active" onclick="switchYouthTab('jobs')">أبحث عن فرصة</button>
+            <button class="tab-btn" onclick="switchYouthTab('skills')">أقدم مهاراتي</button>
+            <button class="tab-btn" onclick="switchYouthTab('employer')">شركة أو جهة توظيف</button>
+            <button class="tab-btn" onclick="switchYouthTab('ideas')">أفكار ومشاريع</button>
+        </div>
+
+        <!-- 1. أبحث عن فرصة -->
+        <div id="youth-jobs" class="sub-section-content active-sub">
+            <div class="cards-grid" id="jobs-grid"></div>
+        </div>
+
+        <!-- 2. أقدم مهاراتي -->
+        <div id="youth-skills" class="sub-section-content">
+            <div class="form-container">
+                <h3 style="margin-bottom: 20px; color: var(--deep-green);">سجل ملفك المهني ومهاراتك</h3>
+                <form id="skill-form">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="skill-name" required placeholder="اكتب اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label>المجال</label>
+                        <input type="text" id="skill-field" required placeholder="مثال: تطوير واجهات، تصميم جرافيك">
+                    </div>
+                    <div class="form-group">
+                        <label>المهارات (مفصولة بفواصل)</label>
+                        <input type="text" id="skill-tags" required placeholder="HTML, CSS, JavaScript">
+                    </div>
+                    <div class="form-group">
+                        <label>المدينة</label>
+                        <input type="text" id="skill-city" required placeholder="مصراتة">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="skill-email" required placeholder="name@example.com">
+                    </div>
+                    <button type="submit" class="main-btn btn-youth" style="width: 100%;">حفظ الملف المهني</button>
+                </form>
+                <div id="skill-alert" class="alert-msg">تم حفظ ملفك المهني بنجاح في المنصة!</div>
+            </div>
+            <div style="margin-top: 30px;" class="cards-grid" id="saved-profiles-grid"></div>
+        </div>
+
+        <!-- 3. جهة توظيف -->
+        <div id="youth-employer" class="sub-section-content">
+            <div class="form-container" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 20px; color: var(--deep-green);">إضافة وظيفة جديدة (لوحة الشركات)</h3>
+                <form id="job-form">
+                    <div class="form-group">
+                        <label>اسم الوظيفة</label>
+                        <input type="text" id="job-title-input" required placeholder="مطور واجهات أمامية">
+                    </div>
+                    <div class="form-group">
+                        <label>المجال / التخصص</label>
+                        <input type="text" id="job-field-input" required placeholder="تكنولوجيا المعلومات">
+                    </div>
+                    <div class="form-group">
+                        <label>موقع العمل / المدينة</label>
+                        <input type="text" id="job-loc-input" required placeholder="مصراتة / عن بعد">
+                    </div>
+                    <div class="form-group">
+                        <label>وصف الوظيفة</label>
+                        <textarea id="job-desc-input" rows="3" required placeholder="تفاصيل متطلبات الوظيفة..."></textarea>
+                    </div>
+                    <button type="submit" class="main-btn btn-youth" style="width: 100%;">نشر الوظيفة فوراً</button>
+                </form>
+                <div id="job-alert" class="alert-msg">تم نشر الوظيفة بنجاح وإضافتها لقائمة الفرص!</div>
+            </div>
+        </div>
+
+        <!-- 4. أفكار ومشاريع -->
+        <div id="youth-ideas" class="sub-section-content">
+            <div class="cards-grid">
+                <div class="card-item">
+                    <h3>منصة أثر المجتمعية</h3>
+                    <p>مبادرة رقمية لربط الكفاءات الشبابية بالمؤسسات الخيرية والتنموية في ليبيا.</p>
+                    <button class="tab-btn" onclick="alert('هذه فكرة ريادية تم تطبيقها ضمن مشروع مسار+ 2026!')">عرض تفاصيل الفكرة</button>
+                </div>
+                <div class="card-item">
+                    <h3>منصة Foras للتدريب</h3>
+                    <p>دعم الشباب وتأهيلهم لسوق العمل من خلال ورش عمل ومشاريع عملية تفاعلية.</p>
+                    <button class="tab-btn" onclick="alert('فكرة مخصصة لتمكين الخريجين الجدد وتطوير مهاراتهم الرقمية والميدانية.')">عرض تفاصيل الفكرة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل السفلي -->
+        <div class="page-nav-buttons">
+            <button class="nav-control-btn" onclick="switchPage('home')"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+            <button class="nav-control-btn" onclick="switchPage('volunteer')">التالي (التطوع والمساعدة) <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </section>
+
+    <!-- قسم التطوع والمساعدة -->
+    <section id="volunteer" class="section-container page-section" style="display: none;">
+        <h2 class="section-title">التطوع والمساعدة</h2>
+        <p class="section-desc">كل شخص يستطيع أن يترك أثراً بطريقة مختلفة.</p>
+
+        <div class="volunteer-tabs">
+            <button class="vol-tab-btn active" onclick="switchVolTab('donations')">التبرعات</button>
+            <button class="vol-tab-btn" onclick="switchVolTab('help')">أستطيع المساعدة</button>
+            <button class="vol-tab-btn" onclick="switchVolTab('campaigns')">الحملات التطوعية</button>
+        </div>
+
+        <!-- 1. التبرعات -->
+        <div id="vol-donations" class="vol-sub-content active-sub">
+            <div class="cards-grid">
+                <div class="donation-card">
+                    <div>
+                        <h3>دعم أهل غزة</h3>
+                        <p>مساهمات إنسانية لدعم المتضررين وتوفير الاحتياجات الأساسية.</p>
+                        <div class="contact-box">رقم التواصل: يُضاف لاحقاً</div>
+                    </div>
+                    <button class="btn-donate" onclick="alert('سيتم تفعيل الرقم قريباً')">التواصل</button>
+                </div>
+                <div class="donation-card">
+                    <div>
+                        <h3>دعم مرضى الأورام</h3>
+                        <p>المساهمة في توفير العلاج وتخفيف الأعباء عن المرضى.</p>
+                        <div class="contact-box">رقم التواصل: يُضاف لاحقاً</div>
+                    </div>
+                    <button class="btn-donate" onclick="alert('سيتم تفعيل الرقم قريباً')">التواصل</button>
+                </div>
+                <div class="donation-card">
+                    <div>
+                        <h3>كفالة الأيتام</h3>
+                        <p>دعم رعاية الأيتام وتوفير مستلزماتهم المعيشية والتعليمية.</p>
+                        <div class="contact-box">رقم التواصل: يُضاف لاحقاً</div>
+                    </div>
+                    <button class="btn-donate" onclick="alert('سيتم تفعيل الرقم قريباً')">التواصل</button>
+                </div>
+                <div class="donation-card">
+                    <div>
+                        <h3>دعم الأسر المحتاجة</h3>
+                        <p>مساعدات عينية ومادية للمساهمة في سد الاحتياجات الأساسية للأسر.</p>
+                        <div class="contact-box">رقم التواصل: يُضاف لاحقاً</div>
+                    </div>
+                    <button class="btn-donate" onclick="alert('سيتم تفعيل الرقم قريباً')">التواصل</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. أستطيع المساعدة -->
+        <div id="vol-help" class="vol-sub-content">
+            <div class="form-container">
+                <h3 style="margin-bottom: 20px; color: var(--accent-red);">شاركنا ما تستطيع تقديمه</h3>
+                <form id="help-form">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="help-name" required placeholder="اسمك الكريم">
+                    </div>
+                    <div class="form-group">
+                        <label>ما الذي تستطيع تقديمه؟</label>
+                        <textarea id="help-desc" rows="3" required placeholder="صف باختصار نوع الدعم أو الخدمة..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع المساعدة</label>
+                        <select id="help-type" required>
+                            <option value="مهارة">مهارة</option>
+                            <option value="وقت">وقت</option>
+                            <option value="خبرة">خبرة</option>
+                            <option value="مساعدة ميدانية">مساعدة ميدانية</option>
+                            <option value="دعم تقني">دعم تقني</option>
+                            <option value="تبرع عيني">تبرع عيني</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المدينة</label>
+                        <input type="text" id="help-city" required placeholder="مصراتة">
+                    </div>
+                    <div class="form-group">
+                        <label>وسيلة التواصل</label>
+                        <input type="text" id="help-contact" required placeholder="رقم الهاتف أو البريد الإلكتروني">
+                    </div>
+                    <button type="submit" class="btn-donate" style="width: 100%;">إرسال طلب المساعدة</button>
+                </form>
+                <div id="help-alert" class="alert-msg" style="background:#ffeeef; color:#e11d48;">تم تسجيل طلب المساعدة بشكل تجريبي، شكراً لمساهمتك في صناعة الأثر.</div>
+            </div>
+        </div>
+
+        <!-- 3. الحملات التطوعية -->
+        <div id="vol-campaigns" class="vol-sub-content">
+            <div class="empty-state">
+                <i class="fas fa-hands-helping"></i>
+                <h3 style="color: var(--text-dark); margin-bottom: 10px;">قريباً جداً</h3>
+                <p style="color: var(--text-muted);">ستجد هنا قريباً الحملات والمبادرات التطوعية الخاصة بمؤسسة الجيد ومسار+.</p>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل السفلي -->
+        <div class="page-nav-buttons">
+            <button class="nav-control-btn" onclick="switchPage('youth')"><i class="fas fa-arrow-right"></i> السابق (تمكين الشباب)</button>
+            <button class="nav-control-btn" onclick="switchPage('religious')">التالي (المسار الديني) <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </section>
+
+    <!-- قسم المسار الديني -->
+    <section id="religious" class="section-container page-section" style="display: none;">
+        <h2 class="section-title">المسار الديني</h2>
+        <p class="section-desc">خدمات دينية يومية تساعدك على تنظيم وقتك والاستفادة من عباداتك.</p>
+
+        <div class="religious-grid">
+            <div class="religious-card">
+                <div>
+                    <h3>مواقيت الصلاة والصلاة القادمة</h3>
+                    <p>احصل على مواقيت الصلاة بدقة بناءً على موقعك الحالي مع عد تنازلي حي.</p>
+                    <div id="prayer-times-box" style="margin-top: 15px; font-size: 14px; color: var(--text-dark);">
+                        <p id="next-prayer-info">جاري تحديد الصلاة القادمة...</p>
+                        <div id="countdown-timer" style="font-size: 20px; font-weight: 900; color: var(--primary-green); margin-top: 5px;">--:--:--</div>
+                    </div>
+                </div>
+                <button class="btn-religious-action" onclick="fetchPrayerTimes()">تحديث المواقيت والموقع</button>
+            </div>
+
+            <div class="religious-card">
+                <div>
+                    <h3>المساجد القريبة</h3>
+                    <p>البحث عن المساجد القريبة منك باستخدام تقنية تحديد الموقع الجغرافي.</p>
+                </div>
+                <button class="btn-religious-action" onclick="openNearbyMosques()">فتح المساجد في الخرائط</button>
+            </div>
+
+            <div class="religious-card">
+                <div>
+                    <h3>مساجد بمصلى للنساء</h3>
+                    <p>العثور على المساجد المجهزة بمصليات مخصصة للنساء بالقرب من موقعك.</p>
+                </div>
+                <button class="btn-religious-action" onclick="openWomenMosques()">بحث عن مصليات النساء</button>
+            </div>
+
+            <div class="religious-card">
+                <div>
+                    <h3>الأذكار اليومية</h3>
+                    <p id="adhkar-text" style="font-size: 16px; font-weight: 700; color: var(--text-dark); margin: 15px 0; min-height: 60px;">سبحان الله وبحمده، سبحان الله العظيم.</p>
+                    <p id="adhkar-progress" style="font-size: 12px; color: var(--text-muted);">تمت قراءة 1 من 5</p>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn-religious-action" onclick="prevAdhkar()" style="margin-top:0;">السابق</button>
+                    <button class="btn-religious-action" onclick="nextAdhkar()" style="margin-top:0;">التالي</button>
+                </div>
+            </div>
+
+            <div class="religious-card">
+                <div>
+                    <h3>القرآن الكريم</h3>
+                    <p>تصفح سور القرآن الكريم والاستماع أو القراءة المباشرة من مصادر معتمدة.</p>
+                </div>
+                <button class="btn-religious-action" onclick="alert('سيتم تحميل محتوى السورة من المصدر المعتمد.')">فتح واجهة القراءة</button>
+            </div>
+
+            <div class="religious-card">
+                <div class="tasbeeh-screen">
+                    <h3>السبحة الإلكترونية</h3>
+                    <select id="tasbeeh-type" style="margin: 10px 0; padding: 5px; border-radius: 8px; width: 100%;">
+                        <option value="سبحان الله">سبحان الله</option>
+                        <option value="الحمد لله">الحمد لله</option>
+                        <option value="الله أكبر">الله أكبر</option>
+                        <option value="لا إله إلا الله">لا إله إلا الله</option>
+                    </select>
+                    <div class="tasbeeh-count" id="tasbeeh-count">0</div>
+                    <button class="btn-religious-action" onclick="incrementTasbeeh()" style="font-size: 18px; padding: 12px;">سبّح 📿</button>
+                    <button onclick="resetTasbeeh()" style="background:none; border:none; color:var(--accent-red); font-weight:700; cursor:pointer; margin-top:10px;">إعادة ضبط</button>
+                </div>
+            </div>
+
+            <div class="religious-card">
+                <div>
+                    <h3>اتجاه القبلة</h3>
+                    <p>تحديد اتجاه القبلة بدقة بناءً على موقعك الجغرافي الحالي.</p>
+                    <div id="qibla-result" style="margin-top: 15px; font-weight: 700; color: var(--deep-green);"></div>
+                </div>
+                <button class="btn-religious-action" onclick="calculateQibla()">حساب اتجاه القبلة</button>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل السفلي -->
+        <div class="page-nav-buttons">
+            <button class="nav-control-btn" onclick="switchPage('volunteer')"><i class="fas fa-arrow-right"></i> السابق (التطوع والمساعدة)</button>
+            <button class="nav-control-btn" onclick="switchPage('contact')">التالي (تواصل معنا) <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </section>
+
+    <!-- قسم التواصل معنا -->
+    <section id="contact" class="section-container page-section" style="display: none;">
+        <div class="contact-section" style="margin-top:0;">
+            <h2 class="section-title" style="text-align: center;">تواصل معنا</h2>
+            <p class="section-desc" style="text-align: center;">نحن هنا للإجابة عن استفساراتكم ودعم مبادراتك المجتمعية.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>المقر الرئيسي</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">مصراتة، ليبيا — مؤسسة الجيد ALJAIED CEC</p>
+                </div>
+                <div class="contact-info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">info@aljaied-cec.ly</p>
+                </div>
+                <div class="contact-info-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>هاتف التواصل</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">+218 91 000 0000</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل السفلي -->
+        <div class="page-nav-buttons">
+            <button class="nav-control-btn" onclick="switchPage('religious')"><i class="fas fa-arrow-right"></i> السابق (المسار الديني)</button>
+            <button class="nav-control-btn" onclick="switchPage('home')">العودة للرئيسية <i class="fas fa-home"></i></button>
+        </div>
+    </section>
+
+    <!-- نافذة التقديم على الوظائف -->
+    <div id="apply-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background:#fff; padding:30px; border-radius:20px; width:90%; max-width:500px; position:relative;">
+            <h3 id="modal-job-title" style="margin-bottom:15px; color:var(--deep-green);">التقديم على الوظيفة</h3>
+            <form id="apply-form">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>رسالة تعريفية قصيرة</label>
+                    <textarea rows="3" required></textarea>
+                </div>
+                <button type="submit" class="main-btn btn-youth" style="width:100%;">إرسال الطلب</button>
+            </form>
+            <button onclick="closeModal()" style="position:absolute; top:15px; left:15px; background:none; border:none; font-size:20px; cursor:pointer;">&times;</button>
+            <div id="apply-success" class="alert-msg">تم إرسال طلبك بنجاح للأستاذة / لجنة التقييم (بيانات تجريبية)!</div>
+        </div>
+    </div>
+
+    <!-- زر العودة إلى الأعلى -->
+    <button id="back-to-top" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- الفوتر -->
+    <footer style="text-align:center; padding:40px 20px; background:rgba(255,255,255,0.5); border-top:1px solid rgba(255,255,255,0.8); margin-top:50px;">
+        <h3 style="color:var(--primary-green); margin-bottom:5px;">أثر</h3>
+        <p style="font-size:14px; color:var(--text-muted); margin-bottom:15px;">مؤسسة الجيد ALJAIED CEC — مسار+ (مصراتة)</p>
+        <div style="display:flex; justify-content:center; gap:15px; margin-bottom:20px;">
+            <a href="https://www.instagram.com/eng.takwa_hamed?igsh=MXM5Z2ZjYmhxNXFicQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" style="font-size:20px; color:var(--primary-green);"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1Hnb57mNcL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="font-size:20px; color:var(--primary-green);"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted);">© Takwa Hamed Abied<br>مســار+ (مصراتة)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
